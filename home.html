@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Questionário </title>
+        <style>
+            *{
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            .acerto{
+                color: #0c0;
+            }
+            .erro{
+                color: #c00;
+            }
+            .ponto{
+                color: #00c;
+                margin-bottom: 30px;
+            }
+            /* classes para cor especificas das questoes certas, erradas, e pontuacao */
+            body{
+                display: flex;
+                flex-direction: column;
+                justify-content: space-around;
+                align-items: center;
+                text-align: justify;
+                font-size: 30px;
+                background-color: #454545;
+                color: #fff;
+            }
+            /* define cor de fundo, tamanho de fonte, cor e posicionamento dos itens do body */
+            .container{
+                width: 100%;
+                text-align: center;
+                margin-bottom: 5%;
+                border-bottom: 3px solid #5599ee;
+                padding-bottom: 5%;
+            }
+            /* define tamanho, orientacao e borda dos containeres de cada questao */
+            .enunciado{
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                font-weight: bold;
+                color: #c61;
+                font-size: 35px;
+            }
+            /* define tamanho, cor e fonte dos enunciados */
+            .alternativas{
+                text-align: justify;
+                margin-left: 10%;
+            }
+            /* define orientacao das alternativas mostradas */
+            .ate4{
+                color: #c00;
+            }
+            .ate7{
+                color: #c61;
+            }
+            .ate9{
+                color: #00c;
+            }
+            .ate10{
+                color: #0c0;
+            }
+            /* classes para cor das notas finais de acordo com o numero de acertos */
+            header{
+                width: 100vw;
+                height: 15vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background-color: #454545;
+                border-bottom: 3px solid #5599ee;
+                margin-bottom: 25px;
+                color: #fff;
+            }
+            /* estiliza tamanho, orientacao, cor de fundo, borda e fonte */
+            .intro{
+                margin-bottom: 5%;
+            }
+            /* margem especifica para o texto de introducao */
+            .questoes{
+                color: #5599ee;
+            }
+            /* classe especifica para cor do tanto de questoes acertadas mostrado ao final do quiz */
+
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>QUIZ GIT!</h1>    
+        </header>
+        <script>
+            var e1 = '1. O que é o GIT?';
+            var q1e1 = '1) Um sistema operacional';
+            var q2e1 = '2) Um software IDE';
+            var q3e1 = '3) Um sistema de versionamento';
+            var q4e1 = '4) Uma plataforma de armazenamento de arquivos';
+            var q5e1 = '5) Uma linguagem de programação';
+            var e2 = '2. GIT e Github são a mesma coisa';
+            var e3 = '3. Quem foi o criador do GIT?';
+            var q1e3 = '1) Uma cooperativa entre Linux, Windows e MacOS';
+            var q2e3 = '2) Mark Zuckenberg';
+            var q3e3 = '3) Steve Jobs';
+            var q4e3 = '4) Equipe de desenvolvimento da Oracle';
+            var q5e3 = '5) Comunidade desenvolvedora do Linux e Linus Torvalds';
+            var e4 = '4. Além do GIT, existem outros sitemas de versionamento como o:';
+            var q1e4 = '1) Mercurial';
+            var q2e4 = '2) PowerBI';
+            var q3e4 = '3) Docker';
+            var q4e4 = '4) Google Cloud';
+            var q5e4 = '5) Visual Studio Code';
+            var e5 = '5. Com a chegada do GIT, todos os sistemas de versionamento ficaram obsoletos, fazendo com que o GIT seja o único utilizado em todo o mundo atualmente.';
+            var e6 = '6. O Github é uma plataforma que utiliza um serviço GIT';
+            var e7 = '7. Qual destas é uma desvantagem do GIT?';
+            var q1e7 = '1) Consumo excessivo de processamento do computador';
+            var q2e7 = '2) Complexidade de uso do sistema distribuído';
+            var q3e7 = '3) Lentidão dos processos';
+            var q4e7 = '4) Falta de segurança';
+            var q5e7 = '5) Preço elevado de uso';
+            var e8 = '8. Qual destes não é um comando do GIT:';
+            var q1e8 = '1) Git commit';
+            var q2e8 = '2) Git add';
+            var q3e8 = '3) Git desk';
+            var q4e8 = '4) Git clone';
+            var q5e8 = '5) Git branch';
+            var e9 = '9. Qual destes comandos de GIT inicializa um repositório dentro de um diretório do sistema?';
+            var q1e9 = '1) Git init';
+            var q2e9 = '2) Git add';
+            var q3e9 = '3) Git branch';
+            var q4e9 = '4) Git log';
+            var q5e9 = '5) Git commit';
+            var e10 = '10. O comando Git branch é usado para criar um novo ramo de desenvolvimento e visualizar os já existentes';
+            // cria variáveis para cada enunciado e no caso das questões alternativas, uma variável para cada alternativa
+            alert ('Olá, seja bem vindo!! \nVamos começar o quesitonário sobre GIT?');
+            alert ('Digite o número das alternativas escolhidas no campo de resposta das questões de alternativas e nas de verdadeiro ou falso escolha ok ou cancelar');
+            var q1 = Number(prompt(e1+' \n'+q1e1+'\n'+q2e1+'\n'+q3e1+'\n'+q4e1+'\n'+q5e1));
+            var q2 = confirm(e2);
+            var q3 = Number(prompt(e3+' \n'+q1e3+'\n'+q2e3+'\n'+q3e3+'\n'+q4e3+'\n'+q5e3));
+            var q4 = Number(prompt(e4+' \n'+q1e4+'\n'+q2e4+'\n'+q3e4+'\n'+q4e4+'\n'+q5e4));
+            var q5 = confirm(e5);
+            var q6 = confirm(e6);
+            var q7 = Number(prompt(e7+' \n'+q1e7+'\n'+q2e7+'\n'+q3e7+'\n'+q4e7+'\n'+q5e7));
+            var q8 = Number(prompt(e8+' \n'+q1e8+'\n'+q2e8+'\n'+q3e8+'\n'+q4e8+'\n'+q5e8));
+            var q9 = Number(prompt(e9+' \n'+q1e9+'\n'+q2e9+'\n'+q3e9+'\n'+q4e9+'\n'+q5e9));
+            var q10 = confirm(e10);
+            // recebe as respostas do usuario
+
+            var c2 = 'Falso';
+            var c5 = 'Falso';
+            var c6 = 'Verdadeiro';
+            var c10 = 'Verdadeiro';
+            // define a resposta certa para as questoes de verdadeiro ou falso
+            if (q1 == 3){
+                var r1 = 'Certa';
+            } else{
+                var r1 = 'Errada';
+            }
+            if (q2 == false){
+                var r2 = 'Certa';
+                q2 = 'Falso';
+            } else{
+                var r2 = 'Errada';
+                q2 = 'Verdadeiro';
+            }
+            if (q3 == 5){
+                var r3 = 'Certa';
+            } else{
+                var r3 = 'Errada';
+            }
+            if (q4 == 1){
+                var r4 = 'Certa';
+            } else{
+                var r4 = 'Errada';
+            }
+            if (q5 == false){
+                var r5 = 'Certa';
+                q5 = 'Falso';
+            } else{
+                var r5 = 'Errada';
+                q5 = 'Verdadeiro';
+            }
+            if (q6 == true){
+                var r6 = 'Certa';
+                q6 = 'Verdadeiro';
+            } else{
+                var r6 = 'Errada';
+                q6 = 'Falso';
+            }
+            if (q7 == 2){
+                var r7 = 'Certa';
+            } else{
+                var r7 = 'Errada';
+            }
+            if (q8 == 3){
+                var r8 = 'Certa';
+            } else{
+                var r8 = 'Errada';
+            }
+            if (q9 == 1){
+                var r9 = 'Certa';
+            } else{
+                var r9 = 'Errada';
+            }
+            if (q10 == true){
+                var r10 = 'Certa';
+                q10 = 'Verdadeiro';
+            } else{
+                var r10 = 'Errada';
+                q10 = 'Falso';
+            }
+            // avalia se as respostas do ususario estao certas ou erradas e nas de verdadeiro ou falso converte o true/false para verdadeiro/falso
+
+            document.write('<span class="intro">Vamos conferir seu resultado agora:</span>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e1+'</section><br>');
+            document.write('<section class="alternativas">'+q1e1+'<br>'+q2e1+'<br>'+q3e1+'<br>'+q4e1+'<br>'+q5e1+'</section><br>');
+            // mostra novamente a questao
+            document.write('Resposta: '+q1+'<br>');
+            // mostra a resposta do usuario
+            if (r1 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+q3e1);
+                var p1 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p1+'</span><br>');
+                // se estiver errada, mostra a alternativa certa e atribui a pontuacao
+
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p1 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p1+'</span><br>');
+                // se estiver certa, atribui a pontuacao
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e2+'</section><br>');
+            document.write('Resposta: '+q2+'<br>');
+            if (r2 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+c2);
+                var p2 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p2+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p2 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p2+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e3+'</section><br>');
+            document.write('<section class="alternativas">'+q1e3+'<br>'+q2e3+'<br>'+q3e3+'<br>'+q4e3+'<br>'+q5e3+'</section><br>');
+            document.write('Resposta: '+q3+'<br>');
+            if (r3 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+q5e3);
+                var p3 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p3+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p3 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p3+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e4+'</section><br>');
+            document.write('<section class="alternativas">'+q1e4+'<br>'+q2e4+'<br>'+q3e4+'<br>'+q4e4+'<br>'+q5e4+'</section><br>');
+            document.write('Resposta: '+q4+'<br>');
+            if (r4 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+q1e4);
+                var p4 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p4+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p4 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p4+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e5+'</section><br>');
+            document.write('Resposta: '+q5+'<br>');
+            if (r5 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+c5);
+                var p5 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p5+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p5 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p5+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e6+'</section><br>');
+            document.write('Resposta: '+q6+'<br>');
+            if (r6 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+c6);
+                var p6 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p6+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p6 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p6+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e7+'</section><br>');
+            document.write('<section class="alternativas">'+q1e7+'<br>'+q2e7+'<br>'+q3e7+'<br>'+q4e7+'<br>'+q5e7+'</section><br>');
+            document.write('Resposta: '+q7+'<br>');
+            if (r7 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+q2e7);
+                var p7 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p7+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p7 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p7+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e8+'</section><br>');
+            document.write('<section class="alternativas">'+q1e8+'<br>'+q2e8+'<br>'+q3e8+'<br>'+q4e8+'<br>'+q5e8+'</section><br>');
+            document.write('Resposta: '+q8+'<br>');
+            if (r8 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+q3e8);
+                var p8 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p8+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p8 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p8+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e9+'</section><br>');
+            document.write('<section class="alternativas">'+q1e9+'<br>'+q2e9+'<br>'+q3e9+'<br>'+q4e9+'<br>'+q5e9+'</section><br>');
+            document.write('Resposta: '+q9+'<br>');
+            if (r9 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+q1e9);
+                var p9 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p9+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p9 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p9+'</span><br>');
+            }
+            document.write('</section>');
+            document.write('<section class="container">');
+            document.write('<section class="enunciado">'+e10+'</section><br>');
+            document.write('Resposta: '+q10+'<br>');
+            if (r10 == 'Errada'){
+                document.write('Resposta <span class="erro"> Errada </span><br>')
+                document.write('Resposta certa: '+c10);
+                var p10 = 0;
+                document.write('<br><span class="ponto"> Pontuação: '+p10+'</span><br>');
+            } else{
+                document.write('Resposta <span class="acerto"> Certa </span><br>')
+                var p10 = 1;
+                document.write('<br><span class="ponto"> Pontuação: '+p10+'</span><br>');
+            }
+            document.write('</section>');
+            var ptotal = p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9 + p10;
+            document.write('<br> Você acertou <strong><span class="questoes">'+ptotal+' questões. </span></strong><br>');
+            if(ptotal <= 4){
+            document.write('Pontuação final: <span class="ate4">'+ptotal+' pontos.</span>');
+            document.write('Nota final: <span class="ate4">I</span>');
+            // de acordo com o total de acertos, atriubi a pontuacao final e a nota
+            } else if(ptotal <= 7){
+            document.write('Pontuação final: <span class="ate7">'+ptotal+' pontos.</span>');
+            document.write('Nota final: <span class="ate7">R</span>');
+            } else if(ptotal <= 9){
+            document.write('Pontuação final: <span class="ate9">'+ptotal+' pontos.</span>');
+            document.write('Nota final: <span class="ate9">B</span>');
+            } else if(ptotal == 10){
+            document.write('Pontuação final: <span class="ate10">'+ptotal+' pontos.</span>');
+            document.write('Nota final: <span class="ate10">MB</span>');
+            }
+            document.write('<br><br>')
+        </script>
+    </body>
+</html>
